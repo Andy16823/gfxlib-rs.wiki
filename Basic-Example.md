@@ -3,6 +3,28 @@ In this example you can see how to use RenderTargets to render sprites, text and
 You will also see how to animate a sprite and transform it using the window inputs.
 
 ```RUST
+use std::time::Instant;
+use gfx::core::transform::Transform2D;
+use gfx::core::transform::Transform3D;
+use gfx::graphics::camera::OrthographicCamera;
+use gfx::graphics::game_window::Key;
+use gfx::graphics::game_window::Window;
+use gfx::graphics::image_texture::ImageTexture;
+use gfx::graphics::render_target;
+use gfx::graphics::render_target::RenderTarget;
+use gfx::graphics::TextAlignment;
+use gfx::shader::prebuild_shader::FontShader;
+use gfx::shader::prebuild_shader::PrebuildShaderProgram;
+use gfx::shader::prebuild_shader::RectShader;
+use gfx::shader::prebuild_shader::ScreenShader;
+use gfx::shader::prebuild_shader::SolidRectShader;
+use gfx::shader::prebuild_shader::Texture2DBatchShader;
+use gfx::shader::prebuild_shader::Texture2DShader;
+use gfx::utils;
+use gfx::math::Vector2;
+use gfx::math::Vector3;
+use gfx::math::Vector4;
+
 fn main() {
     // Create the main game window with dimensions 800x600 and the title "My Game".
     let mut window = Window::new(800, 600, "My Game", true);
@@ -16,7 +38,7 @@ fn main() {
     println!("{}", exe_path);
 
     // Create a camera for rendering, with position and size set.
-    let mut camera = Camera {
+    let mut camera = OrthographicCamera {
         size: Vector3::new(800.0, 600.0, 0.0),
         position: Vector3::new(0.0,0.0, 0.0),
         near: 1.0,
@@ -34,23 +56,23 @@ fn main() {
 
     //Create an texture2d_shader for the texture rendering
     let mut texture2d_shader = Texture2DShader::build_shader_program();
-    window.render_device.create_shader_program(&mut texture2d_shader);
+    window.render_device.build_shader_program(&mut texture2d_shader);
 
     // Initialize various shader programs for rendering.
     let mut screen_shader = ScreenShader::build_shader_program();
-    window.render_device.create_shader_program(&mut screen_shader);
+    window.render_device.build_shader_program(&mut screen_shader);
 
     let mut font_shader = FontShader::build_shader_program();
-    window.render_device.create_shader_program(&mut font_shader);
+    window.render_device.build_shader_program(&mut font_shader);
 
     let mut texture_batch_shader = Texture2DBatchShader::build_shader_program();
-    window.render_device.create_shader_program(&mut texture_batch_shader);
+    window.render_device.build_shader_program(&mut texture_batch_shader);
 
     let mut solid_rect_shader = SolidRectShader::build_shader_program();
-    window.render_device.create_shader_program(&mut solid_rect_shader);
+    window.render_device.build_shader_program(&mut solid_rect_shader);
 
     let mut rect_shader = RectShader::build_shader_program();
-    window.render_device.create_shader_program(&mut rect_shader);
+    window.render_device.build_shader_program(&mut rect_shader);
 
     // Load image textures for rendering sprites.
     let mut image = ImageTexture::load_from_file("C:/Users/andy1/Downloads/MainGuySpriteSheet.png");
