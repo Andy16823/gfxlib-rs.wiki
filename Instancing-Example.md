@@ -6,7 +6,7 @@ fn main() {
     let mut window = Window::new(800, 600, "Batch Example", true);
 
     // Initialize a camera with fixed size and position
-    let mut camera = Camera {
+    let mut camera: OrthographicCamera = OrthographicCamera {
         size: Vector3::new(800.0, 600.0, 0.0), // Camera's viewport size
         position: Vector3::new(0.0, 0.0, 0.0), // Initial position
         near: 1.0, // Near clipping plane
@@ -19,11 +19,11 @@ fn main() {
 
     // Create a screen shader that will render the render target to the scene
     let mut screen_shader = ScreenShader::build_shader_program();
-    window.render_device.create_shader_program(&mut screen_shader);
+    window.render_device.build_shader_program(&mut screen_shader);
 
     // Create a shader for rendering batched 2D textures
     let mut texture2d_batch_shader = Texture2DBatchShader::build_shader_program();
-    window.render_device.create_shader_program(&mut texture2d_batch_shader);
+    window.render_device.build_shader_program(&mut texture2d_batch_shader);
     
     // Create a render target where sprites will be rendered
     let mut render_target = window.render_device.create_render_target(800, 600);
