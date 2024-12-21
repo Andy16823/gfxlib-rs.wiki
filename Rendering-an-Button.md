@@ -1,4 +1,4 @@
-The following example shows how to render a control as a button. A separate RenderTarget is used to draw the button. The peculiarities here are that the projection and view matrix for this rendertarget is adapted with an own camera. The render target is also rendered as a texture on the main frame.
+The following code demonstrates how to render a button control using a separate render target. The projection and view matrices are customized using a dedicated camera for the render target. This render target is then displayed as a texture in the main window.
 
 ```RUST
 struct ShaderArgs {
@@ -108,3 +108,6 @@ fn main() {
     window.render_device.dispose();
 }
 ```
+In this example, an orthographic camera is created to match the size of the render target. The render target is then set as the destination for rendering operations and cleared with a transparent color. The button is drawn as a filled rectangle with a specified color, and the text is rendered on top of it. Finally, the main render target is rebound for subsequent rendering operations.
+
+This approach allows UI elements like buttons to be created in separate render targets and displayed as textures within the main scene. It enables flexible design and placement of UI components within the application.
