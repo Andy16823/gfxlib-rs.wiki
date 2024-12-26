@@ -5,3 +5,7 @@
 
 ## 3D Graphics examples
 * [Loading and Render 3D Models](https://github.com/Andy16823/gfxlib-rs/wiki/Loading-and-Render-3D-Models)
+
+## Shader examples
+* [Custom Shader & custom uniforms](https://github.com/Andy16823/gfxlib-rs/wiki/Custom-Shader-&-custom-uniforms)
+
