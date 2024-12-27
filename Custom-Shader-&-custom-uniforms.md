@@ -18,6 +18,7 @@ Since it often happens that you want to use different custom uniforms in shaders
 - uniform mat4 m_mat;
 - uniform vec4 vertexColor;
 - uniform sampler2D textureSampler;
+- uniform sampler2D normalMapSampler;
 
 ### Custom Shader
 
