@@ -251,3 +251,5 @@ fn main() {
 }
 ```
 
+An here you can see the result from the rendering
+![Screenshot 2024-12-27 182402](https://github.com/user-attachments/assets/a5fa9dd4-3281-432b-a8f9-6a9a0ae974f4)
