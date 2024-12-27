@@ -60,8 +60,6 @@ in vec3 normal;
 in vec2 texCoord;
 in vec4 tangent;
 
-
-
 out vec4 fragColor;
 uniform sampler2D textureSampler;
 uniform sampler2D normalMapSampler;
